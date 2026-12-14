@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LabKit — Smart Lab Management</title>
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--surface2:#f8f9fd;--text:#182033;--muted:#758099;--line:#e7eaf2;--primary:#6257e8;--primary2:#8077ff;--green:#159b72;--red:#df5264;--amber:#d58a1c;--shadow:0 12px 32px rgba(29,39,75,.07)}
+[data-theme="dark"]{--bg:#111522;--surface:#1a2030;--surface2:#222a3d;--text:#f0f2fb;--muted:#a0aac0;--line:#30394e;--primary:#9188ff;--primary2:#aaa4ff;--green:#42c99b;--red:#ff7888;--amber:#f4b95b;--shadow:0 12px 32px rgba(0,0,0,.2)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:.2s}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:248px;background:var(--surface);border-right:1px solid var(--line);padding:26px 16px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 12px 30px;font-size:21px;font-weight:800;letter-spacing:-.8px}.brandmark{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#746aff,#a49dff);display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 7px 18px #756bff55}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:1.5px;margin-top:-3px}.navlabel{padding:12px 13px 8px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.4px}.nav{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:11px;color:var(--muted);font-weight:650;margin:2px 0;text-align:left;background:transparent;width:100%}.nav:hover,.nav.active{background:color-mix(in srgb,var(--primary) 11%,transparent);color:var(--primary)}.nav .ico{width:20px;text-align:center;font-size:17px}.sidebottom{margin-top:auto;background:var(--surface2);border:1px solid var(--line);padding:14px;border-radius:14px}.sidebottom strong{display:block;font-size:12px}.sidebottom span{color:var(--muted);font-size:11px}.main{margin-left:248px;width:calc(100% - 248px);padding:28px 36px 50px;max-width:1700px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.crumb{color:var(--muted);font-size:12px}.topbar h1{font-size:25px;letter-spacing:-.8px;margin:3px 0 0}.top-actions{display:flex;align-items:center;gap:10px}.iconbtn,.ghost{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px}.avatar{width:37px;height:37px;border-radius:12px;background:#e8e5ff;color:#5d51df;display:grid;place-items:center;font-weight:800}.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(110deg,#5148ce,#8279ff);border-radius:18px;padding:25px 28px;color:white;margin-bottom:22px;overflow:hidden;position:relative}.welcome:after{content:"⌁";font-size:180px;line-height:1;position:absolute;right:8%;top:-50px;opacity:.12}.welcome h2{font-size:21px;margin:0 0 5px;letter-spacing:-.5px}.welcome p{margin:0;color:#e4e1ff}.welcome .datechip{background:#ffffff22;border:1px solid #ffffff40;padding:9px 13px;border-radius:10px;z-index:1;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}.stat,.panel,.equipment-card{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--primary) 12%,transparent);display:grid;place-items:center;color:var(--primary);font-size:16px}.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin:9px 0 1px}.stat small{color:var(--muted);font-size:11px}.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}.panel{padding:19px;margin-bottom:17px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panelhead h3{margin:0;font-size:15px;letter-spacing:-.3px}.muted{color:var(--muted)}.small{font-size:11px}.textbtn{background:transparent;color:var(--primary);font-weight:700;padding:5px}.activity{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.activity:first-of-type{border-top:0}.activity-ico{width:34px;height:34px;border-radius:10px;background:var(--surface2);display:grid;place-items:center}.activity b{font-size:12px}.activity p{margin:1px 0 0;color:var(--muted);font-size:11px}.activity time{margin-left:auto;color:var(--muted);font-size:10px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.field{background:var(--surface);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:10px;outline:none;min-width:0}.field:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 13%,transparent)}.search{flex:1;min-width:190px}.primary{background:var(--primary);color:white;padding:10px 15px;border-radius:10px;font-weight:700;box-shadow:0 5px 13px color-mix(in srgb,var(--primary) 25%,transparent)}.primary:hover{background:var(--primary2)}.secondary{background:var(--surface2);border:1px solid var(--line);color:var(--text);padding:9px 13px;border-radius:10px;font-weight:650}.danger{color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent);padding:8px 11px;border-radius:9px;font-weight:650}.success{color:var(--green);background:color-mix(in srgb,var(--green) 10%,transparent);padding:8px 11px;border-radius:9px;font-weight:650}.equipment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.equipment-card{padding:17px;box-shadow:none}.equip-top{display:flex;justify-content:space-between;align-items:start}.equip-icon{width:43px;height:43px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font-size:22px}.tag{font-size:10px;font-weight:750;padding:5px 8px;border-radius:20px;background:color-mix(in srgb,var(--green) 11%,transparent);color:var(--green)}.tag.out{background:color-mix(in srgb,var(--red) 11%,transparent);color:var(--red)}.equipment-card h3{font-size:14px;margin:14px 0 2px}.equipment-card .cat{font-size:11px;color:var(--muted)}.stockline{display:flex;justify-content:space-between;margin:15px 0 7px;font-size:11px;color:var(--muted)}.bar{height:6px;border-radius:8px;background:var(--surface2);overflow:hidden}.bar span{height:100%;display:block;background:var(--primary);border-radius:8px}.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.cardfoot small{color:var(--muted)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.8px;padding:11px 12px;border-bottom:1px solid var(--line)}td{padding:13px 12px;border-bottom:1px solid var(--line);font-size:12px}tr:last-child td{border-bottom:0}.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:750}.pending{background:#fff2d9;color:#a96b0b}.approved{background:#e5f2ff;color:#2873b8}.rejected{background:#ffe9ec;color:#c53d51}.returned{background:#e1f6ed;color:#16825e}.cancelled{background:#eceef3;color:#737d91}.overdue{background:#ffe5dc;color:#c44b26}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.formgroup label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:6px}.formgroup .field{width:100%}.formgroup.full{grid-column:1/-1}.hint{font-size:11px;color:var(--muted);margin-top:5px}.notice{padding:11px 13px;border-radius:10px;background:color-mix(in srgb,var(--primary) 9%,transparent);color:var(--primary);font-size:11px;margin-bottom:15px}.empty{text-align:center;padding:34px;color:var(--muted)}.empty div{font-size:28px;margin-bottom:8px}.toast{position:fixed;right:25px;bottom:25px;background:var(--text);color:var(--surface);padding:13px 17px;border-radius:12px;box-shadow:var(--shadow);z-index:20;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translateY(0)}.modalback{display:none;position:fixed;inset:0;background:#10152899;z-index:15;align-items:center;justify-content:center;padding:15px}.modalback.show{display:flex}.modal{background:var(--surface);width:min(540px,100%);border-radius:17px;padding:22px;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{margin:0;font-size:18px}.close{background:var(--surface2);color:var(--text);border-radius:9px;padding:7px 10px}.mobilemenu{display:none}
+@media(max-width:1100px){.equipment-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.main{padding:24px}.content-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.sidebar{width:72px;padding:20px 9px}.brand{padding:0 8px 25px}.brandtext,.navlabel,.nav span:not(.ico),.sidebottom{display:none}.nav{justify-content:center;padding:13px 8px}.nav .ico{font-size:19px}.main{margin-left:72px;width:calc(100% - 72px);padding:19px 14px 35px}.topbar h1{font-size:21px}.crumb{display:none}.topbar{margin-bottom:20px}.welcome{padding:20px;align-items:flex-start;gap:10px;flex-direction:column}.welcome .datechip{font-size:10px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:23px}.equipment-grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgroup.full{grid-column:auto}.top-actions .avatar{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">⌘</div><div class="brandtext">LabKit<small>SMART LAB SYSTEM</small></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <button class="nav active" data-page="dashboard"><span class="ico">▦</span><span>Overview</span></button>
+ <button class="nav" data-page="equipment"><span class="ico">▤</span><span>Equipment</span></button>
+ <button class="nav" data-page="request"><span class="ico">＋</span><span>Borrow equipment</span></button>
+ <button class="nav" data-page="requests"><span class="ico">◷</span><span>My requests</span></button>
+ <div class="navlabel">MANAGEMENT</div>
+ <button class="nav" data-page="desk"><span class="ico">▣</span><span>Lab desk</span></button>
+ <div class="sidebottom"><strong>LabKit Workspace</strong><span>Local demo · Data saved here</span></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><div class="crumb">WORKSPACE / <span id="crumb">OVERVIEW</span></div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><button class="iconbtn" id="themeBtn" title="Toggle theme">☾</button><div class="avatar">LK</div></div></header>
+ <section class="page active" id="dashboard">
+  <div class="welcome"><div><h2>Your lab, in sync.</h2><p>Track equipment, manage requests and keep projects moving.</p></div><div class="datechip">✦ &nbsp; <span id="welcomeDate"></span></div></div>
+  <div class="stats">
+   <div class="stat"><div class="stat-top">Total equipment <span class="stat-icon">▤</span></div><strong id="sItems">12</strong><small>Across all categories</small></div>
+   <div class="stat"><div class="stat-top">Units available <span class="stat-icon">◉</span></div><strong id="sAvailable">0</strong><small>Ready to borrow</small></div>
+   <div class="stat"><div class="stat-top">Currently issued <span class="stat-icon">↗</span></div><strong id="sIssued">0</strong><small>Approved and not returned</small></div>
+   <div class="stat"><div class="stat-top">Overdue requests <span class="stat-icon">⌛</span></div><strong id="sOverdue">0</strong><small>Need staff attention</small></div>
+  </div>
+  <div class="content-grid">
+   <div class="panel"><div class="panelhead"><h3>Equipment snapshot</h3><button class="textbtn" data-go="equipment">View inventory →</button></div><div id="dashEquipment"></div></div>
+   <div class="panel"><div class="panelhead"><h3>Recent activity</h3><span class="muted small">Latest requests</span></div><div id="activity"></div></div>
+  </div>
+ </section>
+ <section class="page" id="equipment"><div class="panelhead"><div><h3>Equipment inventory</h3><span class="muted small">Browse what your lab has available.</span></div><button class="primary" data-go="request">＋ New request</button></div>
+  <div class="toolbar"><input class="field search" id="search" placeholder="⌕  Search equipment by name..."><select class="field" id="category"><option value="">All categories</option><option>Microcontrollers</option><option>Sensors</option><option>Testing tools</option><option>Components</option><option>Robotics</option></select><label class="field" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="availableOnly"> Available only</label></div>
+  <div class="equipment-grid" id="equipmentGrid"></div>
+ </section>
+ <section class="page" id="request"><div class="panel" style="max-width:760px"><div class="panelhead"><div><h3>Borrow equipment</h3><span class="muted small">Fill in the details to send your request to the lab desk.</span></div><span class="tag">STUDENT</span></div>
+  <div class="notice">ⓘ You can have up to 3 active requests. Each request can include a maximum of 2 units.</div>
+  <form id="requestForm"><div class="formgrid">
+   <div class="formgroup"><label>Student name *</label><input class="field" id="studentName" placeholder="e.g. Aarav Sharma" required maxlength="60"></div>
+   <div class="formgroup"><label>Roll number *</label><input class="field" id="roll" placeholder="e.g. 24CS104" required maxlength="20"></div>
+   <div class="formgroup full"><label>Equipment *</label><select class="field" id="itemSelect" required></select><div class="hint" id="stockHint">Choose an item to see availability.</div></div>
+   <div class="formgroup"><label>Quantity *</label><input class="field" id="quantity" type="number" min="1" max="2" value="1" required></div>
+   <div class="formgroup"><label>Borrow date *</label><input class="field" id="borrowDate" type="date" required></div>
+   <div class="formgroup"><label>Return date *</label><input class="field" id="returnDate" type="date" required></div>
+   <div class="formgroup"><label>Request policy</label><div class="field" style="background:var(--surface2);font-size:11px;color:var(--muted)">Return within 7 days of borrowing.</div></div>
+   <div class="formgroup full"><button class="primary" type="submit">Submit borrow request →</button></div>
+  </div></form>
+ </div></section>
+ <section class="page" id="requests"><div class="panel"><div class="panelhead"><div><h3>My requests</h3><span class="muted small">Enter your roll number to view your borrowing history.</span></div></div><div class="toolbar"><input class="field search" id="myRoll" placeholder="Enter your roll number"><button class="primary" id="findMine">Find requests</button></div><div class="tablewrap"><table><thead><tr><th>Request ID</th><th>Student</th><th>Equipment</th><th>Qty</th><th>Dates</th><th>Status</th><th>Fine</th><th>Action</th></tr></thead><tbody id="myRequestsBody"></tbody></table></div><div id="myEmpty" class="empty"><div>◷</div>Search using your roll number to see requests.</div></div></section>
+ <section class="page" id="desk"><div class="welcome" style="background:linear-gradient(110deg,#137c70,#25b89a)"><div><h2>Lab desk control centre</h2><p>Review requests, issue equipment and record returns.</p></div><div class="datechip">STAFF VIEW · OPEN ACCESS</div></div>
+  <div class="panel"><div class="panelhead"><div><h3>Evaluation date</h3><span class="muted small">Change today's date to test overdue requests and fines.</span></div><button class="secondary" id="resetToday">Use real today</button></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><input class="field" type="date" id="todaySetting"><span class="muted small">Overdue status and fines update automatically.</span></div></div>
+  <div class="panel"><div class="panelhead"><h3>All borrow requests</h3><button class="secondary" id="exportCsv">↓ Export CSV</button></div><div class="toolbar"><select class="field" id="deskFilter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Overdue</option><option>Returned</option><option>Rejected</option><option>Cancelled</option></select></div><div class="tablewrap"><table><thead><tr><th>ID</th><th>Student</th><th>Roll no.</th><th>Equipment</th><th>Qty</th><th>Borrow / Return</th><th>Status</th><th>Fine</th><th>Actions</th></tr></thead><tbody id="deskBody"></tbody></table></div><div id="deskEmpty" class="empty" style="display:none"><div>▣</div>No requests match this filter.</div></div>
+ </section>
+</main></div>
+<div class="modalback" id="modal"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Request details</h2><button class="close" id="closeModal">✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const seedItems=[
+{id:1,name:"Arduino Uno R3",category:"Microcontrollers",total:8,available:8,icon:"▣"},
+{id:2,name:"Raspberry Pi 4",category:"Microcontrollers",total:5,available:5,icon:"◈"},
+{id:3,name:"Ultrasonic Sensor",category:"Sensors",total:12,available:12,icon:"⌁"},
+{id:4,name:"IR Sensor Module",category:"Sensors",total:10,available:10,icon:"◉"},
+{id:5,name:"Digital Multimeter",category:"Testing tools",total:6,available:6,icon:"▥"},
+{id:6,name:"Oscilloscope",category:"Testing tools",total:3,available:3,icon:"∿"},
+{id:7,name:"Breadboard",category:"Components",total:15,available:15,icon:"▦"},
+{id:8,name:"Jumper Wires Kit",category:"Components",total:20,available:20,icon:"⌁"},
+{id:9,name:"Servo Motor",category:"Robotics",total:9,available:9,icon:"⚙"},
+{id:10,name:"L298N Motor Driver",category:"Robotics",total:7,available:7,icon:"⛭"},
+{id:11,name:"DHT11 Sensor",category:"Sensors",total:8,available:8,icon:"♨"},
+{id:12,name:"Soldering Station",category:"Testing tools",total:4,available:4,icon:"⌁"}];
+const $=id=>document.getElementById(id);
+const load=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}};
+let items=load("labkit_items",seedItems),requests=load("labkit_requests",[]);
+let today=load("labkit_today",new Date().toISOString().slice(0,10));
+let theme=load("labkit_theme","light");
+document.documentElement.dataset.theme=theme;
+const realToday=()=>new Date().toISOString().slice(0,10);
+const save=()=>{localStorage.setItem("labkit_items",JSON.stringify(items));localStorage.setItem("labkit_requests",JSON.stringify(requests));localStorage.setItem("labkit_today",JSON.stringify(today));};
+const fmt=d=>d?new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—";
+const itemBy=id=>items.find(x=>x.id===Number(id));
+const activeStatuses=["Pending","Approved"];
+function statusOf(r){if(r.status==="Approved"&&today>r.returnDate)return "Overdue";return r.status}
+function fineOf(r){if(r.status==="Returned")return Number(r.finalFine||0);if(r.status==="Approved"&&today>r.returnDate)return Math.max(0,Math.ceil((new Date(today+"T00:00:00")-new Date(r.returnDate+"T00:00:00"))/86400000))*10;return 0}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2800)}
+function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));let title={dashboard:"Overview",equipment:"Equipment",request:"Borrow equipment",requests:"My requests",desk:"Lab desk"}[page];$("pageTitle").textContent=title;$("crumb").textContent=title.toUpperCase();if(page==="dashboard")renderDashboard();if(page==="equipment")renderEquipment();if(page==="request")renderItemSelect();if(page==="desk")renderDesk();window.scrollTo(0,0)}
+document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>go(n.dataset.page));document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+$("themeBtn").onclick=()=>{theme=theme==="light"?"dark":"light";document.documentElement.dataset.theme=theme;localStorage.setItem("labkit_theme",JSON.stringify(theme));$("themeBtn").textContent=theme==="dark"?"☀":"☾"};
+$("themeBtn").textContent=theme==="dark"?"☀":"☾";
+function renderDashboard(){
+ $("welcomeDate").textContent=fmt(today);$("sItems").textContent=items.length;$("sAvailable").textContent=items.reduce((a,x)=>a+x.available,0);
+ $("sIssued").textContent=requests.filter(r=>r.status==="Approved").reduce((a,r)=>a+r.quantity,0);
+ $("sOverdue").textContent=requests.filter(r=>statusOf(r)==="Overdue").length;
+ $("dashEquipment").innerHTML=items.slice(0,5).map(x=>`<div class="activity"><div class="activity-ico">${x.icon}</div><div style="flex:1"><b>${x.name}</b><p>${x.category}</p></div><span class="muted small">${x.available}/${x.total} available</span></div>`).join("");
+ let recent=[...requests].sort((a,b)=>b.createdAt-a.createdAt).slice(0,5);
+ $("activity").innerHTML=recent.length?recent.map(r=>`<div class="activity"><div class="activity-ico">◷</div><div style="flex:1"><b>${escapeHtml(r.student)}</b><p>${escapeHtml(r.itemName)} · ${statusOf(r)}</p></div><time>${fmt(r.borrowDate)}</time></div>`).join(""):`<div class="empty"><div>✦</div>No activity yet. New requests will appear here.</div>`;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderEquipment(){
+ let q=$("search").value.toLowerCase(),cat=$("category").value,only=$("availableOnly").checked;
+ let list=items.filter(x=>x.name.toLowerCase().includes(q)&&(!cat||x.category===cat)&&(!only||x.available>0));
+ $("equipmentGrid").innerHTML=list.length?list.map(x=>`<article class="equipment-card"><div class="equip-top"><div class="equip-icon">${x.icon}</div><span class="tag ${x.available===0?"out":""}">${x.available===0?"Out of Stock":"Available"}</span></div><h3>${escapeHtml(x.name)}</h3><div class="cat">${x.category}</div><div class="stockline"><span>Stock availability</span><b>${x.available} / ${x.total} units</b></div><div class="bar"><span style="width:${x.total?x.available/x.total*100:0}%"></span></div><div class="cardfoot"><small>${x.total-x.available} currently issued</small><button class="${x.available?"textbtn":"secondary"}" ${x.available?"data-borrow='"+x.id+"'": "disabled"}>${x.available?"Request →":"Unavailable"}</button></div></article>`).join(""):`<div class="empty" style="grid-column:1/-1"><div>⌕</div>No equipment found.</div>`;
+ document.querySelectorAll("[data-borrow]").forEach(b=>b.onclick=()=>{go("request");$("itemSelect").value=b.dataset.borrow;updateStockHint()});
+}
+$("search").addEventListener("input",renderEquipment);$("category").addEventListener("change",renderEquipment);$("availableOnly").addEventListener("change",renderEquipment);
+function renderItemSelect(){let current=$("itemSelect").value;$("itemSelect").innerHTML='<option value="">Select equipment</option>'+items.map(x=>`<option value="${x.id}" ${x.available===0?"disabled":""}>${escapeHtml(x.name)} — ${x.available} available${x.available===0?" (Out of Stock)":""}</option>`).join("");if(current&&itemBy(current)?.available>0)$("itemSelect").value=current;let min=realToday();$("borrowDate").min=min;if(!$("borrowDate").value||$("borrowDate").value<min)$("borrowDate").value=min;$("returnDate").min=$("borrowDate").value;$("returnDate").max=addDays($("borrowDate").value,7);updateStockHint()}
+function addDays(d,n){let date=new Date(d+"T00:00:00");date.setDate(date.getDate()+n);return date.toISOString().slice(0,10)}
+function updateStockHint(){let x=itemBy($("itemSelect").value);$("stockHint").textContent=x?`${x.available} of ${x.total} units currently available.`:"Choose an item to see availability.";$("quantity").max=x?Math.min(2,x.available):2}
+$("itemSelect").onchange=updateStockHint;$("borrowDate").onchange=()=>{$("returnDate").min=$("borrowDate").value;$("returnDate").max=addDays($("borrowDate").value,7);if($("returnDate").value<$("borrowDate").value)$("returnDate").value=$("borrowDate").value};
+$("requestForm").onsubmit=e=>{e.preventDefault();let student=$("studentName").value.trim(),roll=$("roll").value.trim().toUpperCase(),item=itemBy($("itemSelect").value),qty=Number($("quantity").value),bd=$("borrowDate").value,rd=$("returnDate").value;
+ if(!student||!roll||!item||!Number.isInteger(qty)||qty<1||qty>2){toast("Please complete all fields with valid values.");return}
+ if(item.available<qty){toast("Not enough units are currently available.");return}
+ if(bd<realToday()){toast("Borrow date cannot be in the past.");return}
+ let days=(new Date(rd+"T00:00:00")-new Date(bd+"T00:00:00"))/86400000;
+ if(!rd||days<0||days>7){toast("Return date must be within 0–7 days of borrowing.");return}
+ let mine=requests.filter(r=>r.roll===roll&&activeStatuses.includes(r.status));
+ if(mine.length>=3){toast("This student already has 3 active requests.");return}
+ if(mine.some(r=>r.itemId===item.id)){toast("An active request for this item already exists.");return}
+ let id="LK-"+String(Date.now()).slice(-7);requests.push({id,student,roll,itemId:item.id,itemName:item.name,quantity:qty,borrowDate:bd,returnDate:rd,status:"Pending",createdAt:Date.now(),finalFine:0});
+ save();$("requestForm").reset();renderItemSelect();renderDashboard();toast(`Request ${id} submitted successfully!`);$("myRoll").value=roll;go("requests");showMine(roll);
+};
+function showMine(roll){let list=requests.filter(r=>r.roll===roll).sort((a,b)=>b.createdAt-a.createdAt);$("myRequestsBody").innerHTML=list.map(r=>`<tr><td><b>${r.id}</b></td><td>${escapeHtml(r.student)}</td><td>${escapeHtml(r.itemName)}</td><td>${r.quantity}</td><td>${fmt(r.borrowDate)}<br><span class="muted">to ${fmt(r.returnDate)}</span></td><td><span class="status ${statusOf(r).toLowerCase()}">${statusOf(r)}</span></td><td>₹${fineOf(r)}</td><td>${r.status==="Pending"?`<button class="danger" data-cancel="${r.id}">Cancel</button>`:"—"}</td></tr>`).join("");$("myEmpty").style.display=list.length?"none":"block";if(!list.length)$("myEmpty").innerHTML="<div>◷</div>No requests found for this roll number."}
+$("findMine").onclick=()=>{let roll=$("myRoll").value.trim().toUpperCase();if(!roll){toast("Enter your roll number first.");return}showMine(roll)};
+$("myRoll").onkeydown=e=>{if(e.key==="Enter")$("findMine").click()};
+$("myRequestsBody").onclick=e=>{let id=e.target.dataset.cancel;if(!id)return;let r=requests.find(x=>x.id===id);if(r&&r.status==="Pending"){r.status="Cancelled";save();showMine(r.roll);renderDashboard();toast("Request cancelled.")}};
+function renderDesk(){ $("todaySetting").value=today;$("deskFilter").value=$("deskFilter").value||"";let filter=$("deskFilter").value;let list=[...requests].sort((a,b)=>b.createdAt-a.createdAt).filter(r=>!filter||statusOf(r)===filter);$("deskBody").innerHTML=list.map(r=>`<tr><td><b>${r.id}</b></td><td>${escapeHtml(r.student)}</td><td>${escapeHtml(r.roll)}</td><td>${escapeHtml(r.itemName)}</td><td>${r.quantity}</td><td>${fmt(r.borrowDate)}<br><span class="muted">to ${fmt(r.returnDate)}</span></td><td><span class="status ${statusOf(r).toLowerCase()}">${statusOf(r)}</span></td><td>₹${fineOf(r)}</td><td>${r.status==="Pending"?`<button class="success" data-approve="${r.id}">Approve</button> <button class="danger" data-reject="${r.id}">Reject</button>`:r.status==="Approved"?`<button class="primary" data-return="${r.id}">Mark returned</button>`:"—"}</td></tr>`).join("");$("deskEmpty").style.display=list.length?"none":"block"}
+$("todaySetting").onchange=()=>{today=$("todaySetting").value||realToday();save();renderDesk();renderDashboard();toast("Evaluation date updated.")};
+$("resetToday").onclick=()=>{today=realToday();save();renderDesk();renderDashboard();toast("Today's date reset.")};
+$("deskFilter").onchange=renderDesk;
+$("deskBody").onclick=e=>{let id=e.target.dataset.approve||e.target.dataset.reject||e.target.dataset.return;if(!id)return;let r=requests.find(x=>x.id===id),item=itemBy(r.itemId);
+ if(e.target.dataset.approve){if(!item||item.available<r.quantity){toast("Approval blocked: insufficient available stock.");return}item.available-=r.quantity;r.status="Approved";r.approvedAt=Date.now();toast("Request approved. Stock updated.")}
+ else if(e.target.dataset.reject){r.status="Rejected";toast("Request rejected.")}
+ else if(e.target.dataset.return){if(r.status!=="Approved")return;item.available=Math.min(item.total,item.available+r.quantity);r.status="Returned";r.finalFine=fineOf({...r,status:"Approved"});r.returnedAt=Date.now();toast(`Return recorded. Final fine: ₹${r.finalFine}`)}
+ save();renderDesk();renderDashboard();renderEquipment();
+};
+$("exportCsv").onclick=()=>{if(!requests.length){toast("No request history to export.");return}let cols=["ID","Student","Roll","Equipment","Quantity","Borrow date","Return date","Status","Fine (Rs)"];let rows=requests.map(r=>[r.id,r.student,r.roll,r.itemName,r.quantity,r.borrowDate,r.returnDate,statusOf(r),fineOf(r)]);let csv=[cols,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="labkit-request-history.csv";a.click();URL.revokeObjectURL(a.href);toast("CSV export downloaded.")};
+$("closeModal").onclick=()=>$("modal").classList.remove("show");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("show")};
+renderDashboard();renderEquipment();renderItemSelect();renderDesk();
+</script>
+</body></html>
